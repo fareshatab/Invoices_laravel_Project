@@ -1,0 +1,152 @@
+@extends('layouts.master')
+@section('css')
+@section('title')
+invoices
+@stop
+<!-- Internal Data table css -->
+<link href="{{URL::asset('assets/plugins/datatable/css/dataTables.bootstrap4.min.css')}}" rel="stylesheet" />
+<link href="{{URL::asset('assets/plugins/datatable/css/buttons.bootstrap4.min.css')}}" rel="stylesheet">
+<link href="{{URL::asset('assets/plugins/datatable/css/responsive.bootstrap4.min.css')}}" rel="stylesheet" />
+<link href="{{URL::asset('assets/plugins/datatable/css/jquery.dataTables.min.css')}}" rel="stylesheet">
+<link href="{{URL::asset('assets/plugins/datatable/css/responsive.dataTables.min.css')}}" rel="stylesheet">
+<link href="{{URL::asset('assets/plugins/select2/css/select2.min.css')}}" rel="stylesheet">
+@endsection
+@section('page-header')
+				<!-- breadcrumb -->
+				<div class="breadcrumb-header justify-content-between">
+					<div class="my-auto">
+						<div class="d-flex">
+							<h4 class="content-title mb-0 my-auto">الفواتير</h4><span class="text-muted mt-1 tx-13 mr-2 mb-0">/ قائمة الفواتير</span>
+						</div>
+					</div>
+					
+				</div>
+				<!-- breadcrumb -->
+@endsection
+@section('content')
+				<!-- row -->
+				<div class="row row-sm">
+					<div class="col-xl-12">
+						<div class="card">
+							<div class="card-header pb-0">
+								<div class="d-flex justify-content-between">
+									 <a href="{{route('invoices.create')}}" class="modal-effect btn btn-sm btn-primary" style="color:white"><i
+                                class="fas fa-plus"></i>&nbsp; اضافة فاتورة</a>
+								</div>
+							</div>
+							<div class="card-body">
+								<div class="table-responsive">
+									<table class="table mg-b-0 text-md-nowrap">
+										<thead>
+											<tr>
+												<th>#</th>
+												<th>رقم الفاتورة</th>
+												<th>تاريخ الفاتورة</th>
+												<th>تاريخ الاستحقاق</th>
+												<th>المنتج</th>
+												<th>القسم</th>
+												<th>الخصم</th>
+												<th>نسبة الضريبة</th>
+												<th>قيمة الضريبة</th>
+												<th>الاجمالي</th>
+												<th>الحالة</th>
+												<th>ملاحظات</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<th scope="row">1</th>
+												<td>Joan Powell</td>
+												<td>Associate Developer</td>
+												<td>$450,870</td>
+												<td>$450,870</td>
+												<td>$450,870</td>
+												<td>$450,870</td>
+												<td>$450,870</td>
+												<td>$450,870</td>
+												<td>$450,870</td>
+												<td>$450,870</td>
+												<td>$450,870</td>
+											</tr>
+											
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+					</div>
+					<!--/div-->
+
+					<!--div-->
+					
+                  
+				</div>
+				<!-- row closed -->
+			</div>
+			<!-- Container closed -->
+		</div>
+		<!-- main-content closed -->
+@endsection
+@section('js')
+
+<!-- Internal Data tables -->
+<script src="{{URL::asset('assets/plugins/datatable/js/jquery.dataTables.min.js')}}"></script>
+<script src="{{URL::asset('assets/plugins/datatable/js/dataTables.dataTables.min.js')}}"></script>
+<script src="{{URL::asset('assets/plugins/datatable/js/dataTables.responsive.min.js')}}"></script>
+<script src="{{URL::asset('assets/plugins/datatable/js/responsive.dataTables.min.js')}}"></script>
+<script src="{{URL::asset('assets/plugins/datatable/js/jquery.dataTables.js')}}"></script>
+<script src="{{URL::asset('assets/plugins/datatable/js/dataTables.bootstrap4.js')}}"></script>
+<script src="{{URL::asset('assets/plugins/datatable/js/dataTables.buttons.min.js')}}"></script>
+<script src="{{URL::asset('assets/plugins/datatable/js/buttons.bootstrap4.min.js')}}"></script>
+<script src="{{URL::asset('assets/plugins/datatable/js/jszip.min.js')}}"></script>
+<script src="{{URL::asset('assets/plugins/datatable/js/pdfmake.min.js')}}"></script>
+<script src="{{URL::asset('assets/plugins/datatable/js/vfs_fonts.js')}}"></script>
+<script src="{{URL::asset('assets/plugins/datatable/js/buttons.html5.min.js')}}"></script>
+<script src="{{URL::asset('assets/plugins/datatable/js/buttons.print.min.js')}}"></script>
+<script src="{{URL::asset('assets/plugins/datatable/js/buttons.colVis.min.js')}}"></script>
+<script src="{{URL::asset('assets/plugins/datatable/js/dataTables.responsive.min.js')}}"></script>
+<script src="{{URL::asset('assets/plugins/datatable/js/responsive.bootstrap4.min.js')}}"></script>
+<!--Internal  Datatable js -->
+<script src="{{URL::asset('assets/js/table-data.js')}}"></script>
+<!-- تفعيل DataTable مع أزرار التصدير -->
+<script>
+$(document).ready(function() {
+    $('.table').DataTable({
+        dom: 'Bfrtip',
+        buttons: [
+            {
+                extend: 'excel',
+                text: 'تصدير Excel',
+                className: 'btn btn-success'
+            },
+            {
+                extend: 'pdf',
+                text: 'تصدير PDF',
+                className: 'btn btn-danger'
+            },
+            {
+                extend: 'print',
+                text: 'طباعة',
+                className: 'btn btn-info'
+            },
+            {
+                extend: 'copy',
+                text: 'نسخ',
+                className: 'btn btn-primary'
+            }
+        ],
+        language: {
+            search: "بحث:",
+            lengthMenu: "عرض _MENU_ سجل",
+            info: "عرض _START_ إلى _END_ من أصل _TOTAL_ سجل",
+            paginate: {
+                first: "الأول",
+                last: "الأخير",
+                next: "التالي",
+                previous: "السابق"
+            }
+        }
+    });
+});
+</script>
+@endsection
